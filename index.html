@@ -7,12 +7,12 @@
     <style>
         :root {
             --bg-dark: #05060c;
-            --card-bg: rgba(13, 16, 28, 0.56);
-            --card-border: rgba(192, 132, 252, 0.32);
+            --card-bg: rgba(13, 16, 28, 0.52);
+            --card-border: rgba(192, 132, 252, 0.35);
             --btn-bg: rgba(24, 29, 48, 0.72);
             --btn-hover: rgba(36, 44, 72, 0.92);
             --text-main: #f8fafc;
-            --text-muted: #c4b5fd;
+            --text-muted: #e9d5ff;
         }
 
         * {
@@ -35,7 +35,7 @@
             position: relative;
         }
 
-        /* ===== พื้นหลังโลโก้ 3D แบบฝังในโค้ด ===== */
+        /* ===== พื้นหลังโลโก้ 3D แบบชัดขึ้น ===== */
         .bg-3d-wrapper {
             position: fixed;
             top: -10%;
@@ -54,8 +54,8 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            opacity: 0.72;
-            filter: contrast(1.1) brightness(0.92);
+            opacity: 0.92;
+            filter: contrast(1.18) brightness(1.06) saturate(1.15);
             animation: float3D 12s infinite ease-in-out;
             display: block;
         }
@@ -75,11 +75,11 @@
             }
         }
 
-        /* ===== เลเยอร์คุมความมืดบางๆ ===== */
+        /* ===== เลเยอร์คุมความมืดบางๆ เพื่อคงความชัดของพื้นหลัง ===== */
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(16, 10, 38, 0.14) 0%, rgba(5, 6, 12, 0.78) 100%);
+            background: radial-gradient(circle at center, rgba(16, 10, 38, 0.04) 0%, rgba(5, 6, 12, 0.52) 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -97,7 +97,7 @@
         .flash {
             position: fixed;
             inset: 0;
-            background: rgba(192, 132, 252, 0.12);
+            background: rgba(192, 132, 252, 0.14);
             z-index: 3;
             pointer-events: none;
             opacity: 0;
@@ -119,8 +119,8 @@
 
         @keyframes floatSpark {
             0% { transform: translateY(105vh) scale(0); opacity: 0; }
-            15% { opacity: 0.9; }
-            85% { opacity: 0.9; }
+            15% { opacity: 0.95; }
+            85% { opacity: 0.95; }
             100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
 
@@ -137,12 +137,12 @@
             border: 1px solid var(--card-border);
             border-radius: 24px;
             padding: 36px 24px 28px;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.6),
-                0 0 36px rgba(139, 92, 246, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 36px rgba(139, 92, 246, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
             transition: transform 0.2s ease-out;
         }
 
@@ -159,9 +159,9 @@
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #e9d5ff;
-            background: rgba(168, 85, 247, 0.16);
-            border: 1px solid rgba(192, 132, 252, 0.35);
+            color: #f3e8ff;
+            background: rgba(168, 85, 247, 0.22);
+            border: 1px solid rgba(192, 132, 252, 0.4);
             padding: 5px 12px;
             border-radius: 999px;
             margin-bottom: 14px;
@@ -180,7 +180,7 @@
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-bottom: 8px;
-            text-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+            text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
         }
 
         .subtitle {
@@ -199,7 +199,7 @@
             display: flex;
             align-items: stretch;
             background: var(--btn-bg);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.11);
             border-radius: 16px;
             overflow: hidden;
             transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -219,8 +219,8 @@
         .social-item:hover {
             transform: translateY(-2px);
             background: var(--btn-hover);
-            border-color: rgba(192, 132, 252, 0.45);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(139, 92, 246, 0.2);
+            border-color: rgba(192, 132, 252, 0.5);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(139, 92, 246, 0.25);
         }
 
         .social-link {
@@ -242,12 +242,12 @@
         .social-sub {
             display: block;
             font-size: 12px;
-            color: #94a3b8;
+            color: #cbd5e1;
             margin-top: 2px;
         }
 
         .arrow {
-            color: #cbd5e1;
+            color: #e2e8f0;
             font-size: 15px;
             transition: transform 0.22s ease, color 0.22s ease;
         }
@@ -260,8 +260,8 @@
         .copy-btn {
             background: transparent;
             border: none;
-            border-left: 1px solid rgba(255, 255, 255, 0.09);
-            color: #cbd5e1;
+            border-left: 1px solid rgba(255, 255, 255, 0.11);
+            color: #e2e8f0;
             padding: 0 14px;
             font-size: 12px;
             font-weight: 500;
@@ -271,7 +271,7 @@
         }
 
         .copy-btn:hover {
-            background: rgba(168, 85, 247, 0.2);
+            background: rgba(168, 85, 247, 0.25);
             color: #ffffff;
         }
 
@@ -284,7 +284,7 @@
         .footer {
             text-align: center;
             margin-top: 24px;
-            color: #94a3b8;
+            color: #cbd5e1;
             font-size: 12px;
             letter-spacing: 0.04em;
         }
@@ -314,9 +314,9 @@
     </style>
 </head>
 <body>
-    <!-- พื้นหลังโลโก้ 3D แบบฝังในไฟล์เดียว -->
+    <!-- พื้นหลังโลโก้ 3D แบบชัดขึ้น -->
     <div class="bg-3d-wrapper" id="bgWrapper">
-        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='46%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1764'/%3E%3Cstop offset='55%25' stop-color='%23120826'/%3E%3Cstop offset='100%25' stop-color='%2305060c'/%3E%3C/radialGradient%3E%3ClinearGradient id='m' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g)'/%3E%3Cg transform='translate(450,740)' opacity='0.85'%3E%3Cpath d='M-420,-150 L-90,-30 L-110,90 L-440,30 Z' fill='url(%23m)'/%3E%3Cpath d='M420,-150 L90,-30 L110,90 L440,30 Z' fill='url(%23m)'/%3E%3Cpolygon points='-95,-140 -55,-240 0,-165 55,-240 95,-140 75,-90 -75,-90' fill='url(%23m)' stroke='%23ffffff' stroke-width='4'/%3E%3Cpolygon points='-290,-85 290,-85 255,95 0,155 -255,95' fill='%230b0d1a' stroke='url(%23m)' stroke-width='8'/%3E%3Ctext x='0' y='45' text-anchor='middle' font-size='92' font-weight='900' font-family='Arial Black, sans-serif' fill='url(%23m)' letter-spacing='6'%3ESTEM69%3C/text%3E%3Cpolygon points='-70,155 70,155 0,340' fill='url(%23m)'/%3E%3C/g%3E%3C/svg%3E" alt="STEM69 Background" class="bg-3d-image">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='46%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%23581c87'/%3E%3Cstop offset='55%25' stop-color='%231e1b4b'/%3E%3Cstop offset='100%25' stop-color='%23070814'/%3E%3C/radialGradient%3E%3ClinearGradient id='m' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f3e8ff'/%3E%3Cstop offset='50%23' stop-color='%2393c5fd'/%3E%3Cstop offset='100%25' stop-color='%23d8b4fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g)'/%3E%3Cg transform='translate(450,740)' opacity='0.96'%3E%3Cpath d='M-420,-150 L-90,-30 L-110,90 L-440,30 Z' fill='url(%23m)'/%3E%3Cpath d='M420,-150 L90,-30 L110,90 L440,30 Z' fill='url(%23m)'/%3E%3Cpolygon points='-95,-140 -55,-240 0,-165 55,-240 95,-140 75,-90 -75,-90' fill='url(%23m)' stroke='%23ffffff' stroke-width='5'/%3E%3Cpolygon points='-290,-85 290,-85 255,95 0,155 -255,95' fill='%230f172a' stroke='url(%23m)' stroke-width='9'/%3E%3Ctext x='0' y='45' text-anchor='middle' font-size='92' font-weight='900' font-family='Arial Black, sans-serif' fill='url(%23m)' letter-spacing='6'%3ESTEM69%3C/text%3E%3Cpolygon points='-70,155 70,155 0,340' fill='url(%23m)'/%3E%3C/g%3E%3C/svg%3E" alt="STEM69 Background" class="bg-3d-image">
     </div>
     <div class="bg-overlay"></div>
 
