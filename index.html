@@ -3,13 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Social | Contact</title>
+    <title>STEM69 | ช่องทางการติดต่อ</title>
     <style>
+        :root {
+            --bg-dark: #05060c;
+            --card-bg: rgba(13, 16, 28, 0.58);
+            --card-border: rgba(192, 132, 252, 0.28);
+            --btn-bg: rgba(24, 29, 48, 0.72);
+            --btn-hover: rgba(36, 44, 72, 0.92);
+            --text-main: #f8fafc;
+            --text-muted: #a5b4fc;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
@@ -17,281 +27,518 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            position: relative;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 28px 16px;
             overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
         }
 
-        /* ===== พื้นหลังรูปโลโก้ ===== */
-        .bg-image {
+        /* ===== พื้นหลังโลโก้ 3D แบบใช้แท็ก img (รองรับ iPad Safari) ===== */
+        .bg-3d-wrapper {
             position: fixed;
-            top: 0;
-            left: 0;
+            top: -8%;
+            left: -8%;
+            width: 116%;
+            height: 116%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.2s ease-out;
+        }
+
+        .bg-3d-image {
             width: 100%;
             height: 100%;
-            background: url('') no-repeat center center;
-            background-size: cover;
-            z-index: -2;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.72;
+            filter: contrast(1.08) brightness(0.92);
+            animation: float3D 12s infinite ease-in-out;
+            display: block;
         }
 
+        @keyframes float3D {
+            0%, 100% {
+                transform: scale(1.04) translate(0, 0);
+            }
+            25% {
+                transform: scale(1.08) translate(-1.2%, -1%);
+            }
+            50% {
+                transform: scale(1.06) translate(1.2%, 1%);
+            }
+            75% {
+                transform: scale(1.09) translate(1%, -1.2%);
+            }
+        }
+
+        /* ===== เลเยอร์คุมความมืดบางๆ ให้ตัวหนังสืออ่านง่าย ===== */
         .bg-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.45);
-            z-index: -1;
-        }
-
-        /* ===== ประกายแสงลอย ===== */
-        .spark {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: white;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #c4a0ff, 0 0 20px #9d65ff;
-            animation: floatSpark 7s infinite ease-in-out;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(16, 10, 38, 0.12) 0%, rgba(5, 6, 12, 0.78) 100%);
+            z-index: 1;
             pointer-events: none;
         }
 
+        /* ===== สายฟ้าเคลื่อนไหว (Canvas) ===== */
+        #lightning-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .flash {
+            position: fixed;
+            inset: 0;
+            background: rgba(192, 132, 252, 0.12);
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.12s ease-out;
+        }
+
+        /* ===== จุดประกายลอย ===== */
+        .spark {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #c084fc, 0 0 16px #a855f7;
+            z-index: 4;
+            pointer-events: none;
+            animation: floatSpark 6s infinite ease-in-out;
+        }
+
         @keyframes floatSpark {
-            0% { transform: translateY(100vh) scale(0); opacity: 0; }
-            15% { opacity: 1; }
-            85% { opacity: 1; }
-            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+            0% { transform: translateY(105vh) scale(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
         }
 
         /* ===== การ์ดเนื้อหา ===== */
-        .card {
+        .container {
+            width: 100%;
+            max-width: 430px;
             position: relative;
             z-index: 10;
-            background: rgba(8, 5, 20, 0.7);
-            border-radius: 26px;
-            padding: 42px 32px;
-            width: 90%;
-            max-width: 420px;
-            border: 1px solid rgba(160, 120, 255, 0.25);
-            box-shadow: 
-                0 0 50px rgba(139, 92, 246, 0.18),
-                inset 0 0 70px rgba(90, 60, 150, 0.08);
-            backdrop-filter: blur(12px);
         }
 
-        /* ===== โลโก้ 3D เคลื่อนไหวเบาๆ ===== */
-        .logo-container {
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px 24px 28px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.6),
+                0 0 36px rgba(139, 92, 246, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s ease-out;
+        }
+
+        .header {
             text-align: center;
             margin-bottom: 26px;
-            perspective: 1000px;
         }
 
-        .logo-wrapper {
-            width: 140px;
-            height: 140px;
-            margin: 0 auto;
-            animation: float3d 5s infinite ease-in-out;
-            transform-style: preserve-3d;
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
         }
 
-        .logo-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 0 20px rgba(160, 110, 255, 0.5));
-        }
-
-        /* แอนิเมชัน 3D ลอยเอียงเบาๆ */
-        @keyframes float3d {
-            0%   { transform: translateY(0px) rotateX(4deg) rotateY(-6deg); }
-            25%  { transform: translateY(-8px) rotateX(-4deg) rotateY(6deg); }
-            50%  { transform: translateY(-4px) rotateX(4deg) rotateY(6deg); }
-            75%  { transform: translateY(-10px) rotateX(-4deg) rotateY(-6deg); }
-            100% { transform: translateY(0px) rotateX(4deg) rotateY(-6deg); }
-        }
-
-        .logo-wrapper:hover {
-            animation-play-state: paused;
-            transform: scale(1.08) rotateX(0deg) rotateY(0deg);
-            transition: transform 0.4s ease;
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
         }
 
         h1 {
-            text-align: center;
-            color: #f8f0ff;
-            font-size: 23px;
-            margin: 18px 0 8px;
-            text-shadow: 0 0 15px rgba(190, 140, 255, 0.5);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            text-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
         }
 
         .subtitle {
-            text-align: center;
-            color: #c4b0ff;
+            color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 30px;
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
-        .status-tag {
-            display: inline-block;
-            background: rgba(40, 200, 90, 0.18);
-            color: #90f0a0;
-            font-size: 12px;
-            padding: 5px 14px;
-            border-radius: 20px;
-            margin-bottom: 8px;
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        /* ===== ปุ่มโซเชียล ===== */
-        .social-btn {
+        .social-item {
+            display: flex;
+            align-items: stretch;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+        }
+
+        .social-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent, #a855f7);
+        }
+
+        .social-item:hover {
+            transform: translateY(-2px);
+            background: var(--btn-hover);
+            border-color: rgba(192, 132, 252, 0.45);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(139, 92, 246, 0.2);
+        }
+
+        .social-link {
+            flex: 1;
             display: flex;
             align-items: center;
-            gap: 15px;
-            width: 100%;
-            padding: 17px 22px;
-            margin-bottom: 15px;
-            background: rgba(25, 15, 50, 0.55);
-            border: 1px solid rgba(140, 100, 255, 0.2);
-            border-radius: 16px;
-            color: white;
-            font-size: 16px;
+            justify-content: space-between;
+            padding: 15px 16px 15px 20px;
+            color: var(--text-main);
             text-decoration: none;
-            transition: all 0.35s ease;
-            position: relative;
-            overflow: hidden;
+            gap: 12px;
         }
 
-        .social-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(200, 180, 255, 0.12), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .social-btn:hover::before {
-            left: 100%;
-        }
-
-        .social-btn:hover {
-            transform: translateY(-4px);
-            border-color: rgba(190, 160, 255, 0.5);
-            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.22);
-            background: rgba(35, 20, 70, 0.6);
-        }
-
-        .icon {
-            font-size: 22px;
-            width: 28px;
-            text-align: center;
-        }
-
-        .social-btn span:nth-child(2) {
-            flex: 1;
-        }
-
-        .link-icon {
-            opacity: 0.4;
+        .social-title {
             font-size: 15px;
+            font-weight: 600;
         }
 
-        /* ===== สีขอบซ้ายแต่ละปุ่ม ===== */
-        .line     { border-left: 3px solid #00c300; }
-        .ig       { border-left: 3px solid #e1306c; }
-        .fb       { border-left: 3px solid #1877f2; }
-        .dc       { border-left: 3px solid #5865f2; }
-        .support  { border-left: 3px solid #facc15; }
+        .social-sub {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
 
-        /* ===== ท้ายหน้า ===== */
+        .arrow {
+            color: #cbd5e1;
+            font-size: 15px;
+            transition: transform 0.22s ease, color 0.22s ease;
+        }
+
+        .social-item:hover .arrow {
+            transform: translate(2px, -2px);
+            color: #ffffff;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.09);
+            color: #cbd5e1;
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: rgba(168, 85, 247, 0.2);
+            color: #ffffff;
+        }
+
+        .line { --accent: #00c300; }
+        .ig { --accent: #e1306c; }
+        .fb { --accent: #1877f2; }
+        .dc { --accent: #5865f2; }
+        .support { --accent: #facc15; }
+
         .footer {
             text-align: center;
-            margin-top: 32px;
-            color: #9088a0;
+            margin-top: 24px;
+            color: #94a3b8;
             font-size: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(24, 24, 48, 0.95);
+            color: #f8fafc;
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 20;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
-
-    <!-- พื้นหลังรูปโลโก้ -->
-    <div class="bg-image"></div>
+    <!-- พื้นหลังโลโก้ 3D -->
+    <div class="bg-3d-wrapper" id="bgWrapper">
+        <img src="logo.png" alt="STEM69 Background" class="bg-3d-image">
+    </div>
     <div class="bg-overlay"></div>
 
-    <!-- ประกายแสง -->
+    <!-- สายฟ้าเคลื่อนไหว -->
+    <canvas id="lightning-canvas"></canvas>
+    <div class="flash" id="flash"></div>
+
+    <!-- การ์ดติดต่อ -->
+    <main class="container">
+        <section class="card" id="card">
+            <header class="header">
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span>Contact Hub</span>
+                </div>
+                <h1>ช่องทางการติดต่อ</h1>
+                <p class="subtitle">เลือกช่องทางที่สะดวกเพื่อเชื่อมต่อหรือส่งข้อความได้เลย</p>
+            </header>
+
+            <div class="links">
+                <div class="social-item line">
+                    <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">LINE</span>
+                            <span class="social-sub">แชทส่วนตัวและสอบถาม</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://line.me/ti/p/MNShdZVMEn" data-label="LINE">คัดลอก</button>
+                </div>
+
+                <div class="social-item ig">
+                    <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Instagram</span>
+                            <span class="social-sub">ติดตามอัปเดตและสตอรี่</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" data-label="Instagram">คัดลอก</button>
+                </div>
+
+                <div class="social-item fb">
+                    <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Facebook</span>
+                            <span class="social-sub">หน้าโปรไฟล์และโพสต์</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" data-label="Facebook">คัดลอก</button>
+                </div>
+
+                <div class="social-item dc">
+                    <a href="https://discord.gg/XrbcZWjuz" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">Discord</span>
+                            <span class="social-sub">พูดคุยและเข้าคอมมูนิตี้</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://discord.gg/XrbcZWjuz" data-label="Discord">คัดลอก</button>
+                </div>
+
+                <div class="social-item support">
+                    <a href="https://ezdn.app/stem49" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <div>
+                            <span class="social-title">โดเนท / สนับสนุน</span>
+                            <span class="social-sub">ส่งแรงใจและสนับสนุนผลงาน</span>
+                        </div>
+                        <span class="arrow">↗</span>
+                    </a>
+                    <button type="button" class="copy-btn" data-url="https://ezdn.app/stem49" data-label="ลิงก์โดเนท">คัดลอก</button>
+                </div>
+            </div>
+
+            <footer class="footer">THANK YOU FOR VISITING</footer>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        const sparkCount = 30;
+        // ===== 1. ปุ่มคัดลอกลิงก์ =====
+        const toast = document.getElementById('toast');
+        let toastTimer;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const url = btn.dataset.url;
+                const label = btn.dataset.label;
+                try {
+                    await navigator.clipboard.writeText(url);
+                    showToast(`คัดลอก${label}แล้ว`);
+                } catch {
+                    showToast('ไม่สามารถคัดลอกลิงก์ได้');
+                }
+            });
+        });
+
+        // ===== 2. จุดประกายลอย =====
+        const sparkCount = 24;
         for (let i = 0; i < sparkCount; i++) {
             const spark = document.createElement('div');
             spark.className = 'spark';
             spark.style.left = Math.random() * 100 + '%';
-            spark.style.animationDelay = Math.random() * 7 + 's';
-            spark.style.animationDuration = (5 + Math.random() * 5) + 's';
+            spark.style.animationDelay = Math.random() * 6 + 's';
+            spark.style.animationDuration = (4 + Math.random() * 4) + 's';
             document.body.appendChild(spark);
         }
-    </script>
 
-    <!-- การ์ดเนื้อหา -->
-    <div class="card">
-        <div class="logo-container">
-            <div class="logo-wrapper">
-                <!-- 📌 วิธีใส่รูปโลโก้: วางรูปในโฟลเดอร์เดียวกัน แล้วเปลี่ยนชื่อใน src -->
-                <img src="logo.png" alt="STEM69">
-            </div>
-            <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
-            <p class="subtitle">
-                <span class="status-tag">● SOCIAL CONNECTION</span><br>
-                ยินดีต้อนรับเข้าสู่ช่องทางส่วนตัวของผม<br>
-                เลือกช่องทางที่ต้องการติดต่อได้เลย👇
-            </p>
-        </div>
+        // ===== 3. ขยับพื้นหลัง 3D ตามเมาส์ / การแตะ / การเอียง iPad =====
+        const bgWrapper = document.getElementById('bgWrapper');
 
-        <!-- ปุ่มติดต่อ -->
-        <a href="https://line.me/ti/p/MNShdZVMEn" target="_blank" class="social-btn line">
-            <div class="icon">💬</div>
-            <span>LINE</span>
-            <span class="link-icon">↗</span>
-        </a>
+        function applyTilt(nx, ny) {
+            const x = Math.max(-1, Math.min(1, nx));
+            const y = Math.max(-1, Math.min(1, ny));
+            bgWrapper.style.transform = `translate3d(${-x * 18}px, ${-y * 18}px, 0)`;
+        }
 
-        <a href="https://www.instagram.com/phumlaphat?gwpx=NXI1NnZwZmdpMm10&utm_source=qr" target="_blank" class="social-btn ig">
-            <div class="icon">📷</div>
-            <span>Instagram</span>
-            <span class="link-icon">↗</span>
-        </a>
-
-        <a href="https://www.facebook.com/share/1AQCL3UGTH/?mibextid=wwXIfr" target="_blank" class="social-btn fb">
-            <div class="icon">📘</div>
-            <span>Facebook</span>
-            <span class="link-icon">↗</span>
-        </a>
-
-        <a href="https://discord.gg/XrbcZWjuz" target="_blank" class="social-btn dc">
-            <div class="icon">🎮</div>
-            <span>Discord</span>
-            <span class="link-icon">↗</span>
-        </a>
-
-        <a href="https://ezdn.app/stem49" target="_blank" class="social-btn support">
-            <div class="icon">💛</div>
-            <span>โดเนท / สนับสนุน</span>
-            <span class="link-icon">↗</span>
-        </a>
-
-        <div class="footer">
-            MADE WITH ❤️ | THANK YOU FOR VISITING
-        </div>
-    </div>
-
-    <script>
-        // 📌 อัปเดตพาธรูปภาพเมื่อโหลดหน้า
-        document.addEventListener('DOMContentLoaded', () => {
-            // ถ้าคุณตั้งชื่อรูปว่า background.jpg ให้เปลี่ยนเป็น 'background.jpg'
-            const bgUrl = 'background.jpg';
-            const bgEl = document.querySelector('.bg-image');
-            bgEl.style.backgroundImage = `url('${bgUrl}')`;
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            applyTilt(x, y);
         });
-    </script>
 
+        document.addEventListener('touchmove', (e) => {
+            if (!e.touches.length) return;
+            const t = e.touches[0];
+            const x = (t.clientX / window.innerWidth - 0.5) * 1.4;
+            const y = (t.clientY / window.innerHeight - 0.5) * 1.4;
+            applyTilt(x, y);
+        }, { passive: true });
+
+        // ===== 4. เอฟเฟกต์สายฟ้าเคลื่อนไหวตลอดเวลา =====
+        const canvas = document.getElementById('lightning-canvas');
+        const ctx = canvas.getContext('2d');
+        const flash = document.getElementById('flash');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let bolts = [];
+
+        function createBolt(x, y, angle, length, branch = false) {
+            const segments = [];
+            let currX = x;
+            let currY = y;
+            const steps = branch ? 8 : 16;
+            const stepLength = length / steps;
+
+            for (let i = 0; i < steps; i++) {
+                const nextAngle = angle + (Math.random() - 0.5) * 1.1;
+                const nextX = currX + Math.cos(nextAngle) * stepLength;
+                const nextY = currY + Math.sin(nextAngle) * stepLength;
+                segments.push({ x1: currX, y1: currY, x2: nextX, y2: nextY });
+
+                if (!branch && Math.random() < 0.28) {
+                    bolts.push(createBolt(currX, currY, nextAngle + (Math.random() > 0.5 ? 0.65 : -0.65), length * 0.45, true));
+                }
+                currX = nextX;
+                currY = nextY;
+            }
+            return { segments, alpha: 1, width: branch ? 1.2 : 2.6 };
+        }
+
+        function triggerLightning() {
+            const startX = Math.random() * canvas.width;
+            const startY = Math.random() * (canvas.height * 0.2);
+            const angle = Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+            const length = canvas.height * (0.55 + Math.random() * 0.45);
+
+            bolts.push(createBolt(startX, startY, angle, length, false));
+
+            flash.style.opacity = Math.random() * 0.4 + 0.12;
+            setTimeout(() => { flash.style.opacity = 0; }, 80);
+
+            setTimeout(triggerLightning, 700 + Math.random() * 1800);
+        }
+
+        function animateLightning() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                ctx.save();
+                ctx.strokeStyle = `rgba(235, 220, 255, ${b.alpha})`;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 18;
+                ctx.lineWidth = b.width;
+                ctx.beginPath();
+                b.segments.forEach((s) => {
+                    ctx.moveTo(s.x1, s.y1);
+                    ctx.lineTo(s.x2, s.y2);
+                });
+                ctx.stroke();
+                ctx.restore();
+
+                b.alpha -= 0.04;
+                if (b.alpha <= 0) {
+                    bolts.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateLightning);
+        }
+
+        animateLightning();
+        triggerLightning();
+    </script>
 </body>
 </html>
