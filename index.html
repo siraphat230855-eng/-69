@@ -7,12 +7,12 @@
     <style>
         :root {
             --bg-dark: #05060c;
-            --card-bg: rgba(13, 16, 28, 0.58);
-            --card-border: rgba(192, 132, 252, 0.28);
+            --card-bg: rgba(13, 16, 28, 0.56);
+            --card-border: rgba(192, 132, 252, 0.32);
             --btn-bg: rgba(24, 29, 48, 0.72);
             --btn-hover: rgba(36, 44, 72, 0.92);
             --text-main: #f8fafc;
-            --text-muted: #a5b4fc;
+            --text-muted: #c4b5fd;
         }
 
         * {
@@ -35,18 +35,18 @@
             position: relative;
         }
 
-        /* ===== พื้นหลังโลโก้ 3D แบบใช้แท็ก img (รองรับ iPad Safari) ===== */
+        /* ===== พื้นหลังโลโก้ 3D แบบฝังในโค้ด ===== */
         .bg-3d-wrapper {
             position: fixed;
-            top: -8%;
-            left: -8%;
-            width: 116%;
-            height: 116%;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
             transform: translate3d(0, 0, 0);
-            transition: transform 0.2s ease-out;
+            transition: transform 0.22s ease-out;
         }
 
         .bg-3d-image {
@@ -55,7 +55,7 @@
             object-fit: cover;
             object-position: center;
             opacity: 0.72;
-            filter: contrast(1.08) brightness(0.92);
+            filter: contrast(1.1) brightness(0.92);
             animation: float3D 12s infinite ease-in-out;
             display: block;
         }
@@ -75,11 +75,11 @@
             }
         }
 
-        /* ===== เลเยอร์คุมความมืดบางๆ ให้ตัวหนังสืออ่านง่าย ===== */
+        /* ===== เลเยอร์คุมความมืดบางๆ ===== */
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(16, 10, 38, 0.12) 0%, rgba(5, 6, 12, 0.78) 100%);
+            background: radial-gradient(circle at center, rgba(16, 10, 38, 0.14) 0%, rgba(5, 6, 12, 0.78) 100%);
             z-index: 1;
             pointer-events: none;
         }
@@ -314,9 +314,9 @@
     </style>
 </head>
 <body>
-    <!-- พื้นหลังโลโก้ 3D -->
+    <!-- พื้นหลังโลโก้ 3D แบบฝังในไฟล์เดียว -->
     <div class="bg-3d-wrapper" id="bgWrapper">
-        <img src="logo.png" alt="STEM69 Background" class="bg-3d-image">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='46%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1764'/%3E%3Cstop offset='55%25' stop-color='%23120826'/%3E%3Cstop offset='100%25' stop-color='%2305060c'/%3E%3C/radialGradient%3E%3ClinearGradient id='m' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g)'/%3E%3Cg transform='translate(450,740)' opacity='0.85'%3E%3Cpath d='M-420,-150 L-90,-30 L-110,90 L-440,30 Z' fill='url(%23m)'/%3E%3Cpath d='M420,-150 L90,-30 L110,90 L440,30 Z' fill='url(%23m)'/%3E%3Cpolygon points='-95,-140 -55,-240 0,-165 55,-240 95,-140 75,-90 -75,-90' fill='url(%23m)' stroke='%23ffffff' stroke-width='4'/%3E%3Cpolygon points='-290,-85 290,-85 255,95 0,155 -255,95' fill='%230b0d1a' stroke='url(%23m)' stroke-width='8'/%3E%3Ctext x='0' y='45' text-anchor='middle' font-size='92' font-weight='900' font-family='Arial Black, sans-serif' fill='url(%23m)' letter-spacing='6'%3ESTEM69%3C/text%3E%3Cpolygon points='-70,155 70,155 0,340' fill='url(%23m)'/%3E%3C/g%3E%3C/svg%3E" alt="STEM69 Background" class="bg-3d-image">
     </div>
     <div class="bg-overlay"></div>
 
@@ -400,7 +400,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
-        // ===== 1. ปุ่มคัดลอกลิงก์ =====
         const toast = document.getElementById('toast');
         let toastTimer;
 
@@ -426,7 +425,6 @@
             });
         });
 
-        // ===== 2. จุดประกายลอย =====
         const sparkCount = 24;
         for (let i = 0; i < sparkCount; i++) {
             const spark = document.createElement('div');
@@ -437,7 +435,6 @@
             document.body.appendChild(spark);
         }
 
-        // ===== 3. ขยับพื้นหลัง 3D ตามเมาส์ / การแตะ / การเอียง iPad =====
         const bgWrapper = document.getElementById('bgWrapper');
 
         function applyTilt(nx, ny) {
@@ -460,7 +457,6 @@
             applyTilt(x, y);
         }, { passive: true });
 
-        // ===== 4. เอฟเฟกต์สายฟ้าเคลื่อนไหวตลอดเวลา =====
         const canvas = document.getElementById('lightning-canvas');
         const ctx = canvas.getContext('2d');
         const flash = document.getElementById('flash');
